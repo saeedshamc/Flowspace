@@ -1333,7 +1333,7 @@ function Dashboard({
             {greeting()}, {state.settings.userName || 'Friend'}
           </h1>
           <p className={`${darkMode ? 'text-slate-400' : 'text-slate-600'} mt-1`}>
-            {today.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })}
+            {new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })}
           </p>
         </div>
         <div className={`flex items-center gap-3 px-4 py-2 rounded-lg ${

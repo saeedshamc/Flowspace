@@ -15,17 +15,26 @@
     <script>
       // Prevent flash of unstyled content and respect system preference
       (function() {
-        const theme = localStorage.getItem('flowspace_theme');
-        const darkMode = localStorage.getItem('flowspace_darkMode');
-        if (theme) {
-          document.documentElement.classList.add('theme-' + theme);
-        }
-        if (darkMode === 'true' || (darkMode === null && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-          document.documentElement.classList.add('dark');
-          document.body.style.backgroundColor = '#0f172a';
-        } else {
-          document.body.style.backgroundColor = '#f8fafc';
-        }
+        try {
+          const savedState = localStorage.getItem('flowspace_state');
+          if (savedState) {
+            const parsed = JSON.parse(savedState);
+            if (parsed.settings) {
+              const theme = parsed.settings.theme;
+              const darkMode = parsed.settings.darkMode;
+              if (theme) {
+                document.documentElement.classList.add('theme-' + theme);
+              }
+              if (darkMode === true) {
+                document.documentElement.classList.add('dark');
+              }
+            }
+          }
+          // Check system preference as fallback
+          if (!localStorage.getItem('flowspace_state') && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {}
       })();
     </script>
     <style>
