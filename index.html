@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Flowspace — Personal Productivity Workspace</title>
+    <meta name="description" content="All-in-one personal productivity workspace with tasks, pomodoro timer, notes, and daily dashboard" />
+    <meta property="og:title" content="Flowspace — Personal Productivity Workspace" />
+    <meta property="og:description" content="Tasks, Pomodoro Timer, Notes, and Daily Dashboard in one beautiful workspace" />
+    <meta property="og:image" content="https://bolt.new/static/og_default.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Flowspace — Personal Productivity Workspace" />
+    <meta name="twitter:image" content="https://bolt.new/static/og_default.png" />
+    <script>
+      // Prevent flash of unstyled content and respect system preference
+      (function() {
+        const theme = localStorage.getItem('flowspace_theme');
+        const darkMode = localStorage.getItem('flowspace_darkMode');
+        if (theme) {
+          document.documentElement.classList.add('theme-' + theme);
+        }
+        if (darkMode === 'true' || (darkMode === null && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark');
+          document.body.style.backgroundColor = '#0f172a';
+        } else {
+          document.body.style.backgroundColor = '#f8fafc';
+        }
+      })();
+    </script>
+    <style>
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
